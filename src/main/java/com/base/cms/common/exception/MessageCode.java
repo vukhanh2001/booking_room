@@ -1,0 +1,135 @@
+package com.base.cms.common.exception;
+
+import lombok.Getter;
+
+/**
+ * Enum chứa các mã lỗi dùng cho i18n (quốc tế hóa)
+ */
+@Getter
+public enum MessageCode {
+
+    // Role
+    SYS_ROLE_NOT_FOUND,
+    SYS_ROLE_CODE_ALREADY_EXISTS,
+    SYS_ROLE_CANNOT_DELETE_SYSTEM_ROLE,
+    SYS_ROLE_CANNOT_MODIFY_SYSTEM_ROLE_PERMISSIONS,
+    ROLE_NAME_REQUIRED,
+    ROLE_CODE_REQUIRED,
+    ASSIGN_ROLE_USER_ID_REQUIRED,
+    ASSIGN_ROLE_ROLE_IDS_REQUIRED,
+
+    // Auth & User
+    LOGIN_FAIL,
+    ACCOUNT_LOCKED,
+    USER_NOT_FOUND,
+    EMAIL_ALREADY_EXISTS,
+    USERNAME_ALREADY_EXISTS,
+    PASSWORD_CHANGE_FAILED,
+    PASSWORD_RESET_FAILED,
+    CHANGE_PASSWORD_USER_ID_REQUIRED,
+    CHANGE_PASSWORD_OLD_REQUIRED,
+    CHANGE_PASSWORD_OLD_SIZE,
+    CHANGE_PASSWORD_NEW_REQUIRED,
+    CHANGE_PASSWORD_NEW_SIZE,
+    CHANGE_PASSWORD_NEW_PATTERN,
+    USERNAME_REQUIRED,
+    PASSWORD_REQUIRED,
+    USER_USERNAME_REQUIRED,
+    USER_PASSWORD_REQUIRED,
+    USER_NAME_REQUIRED,
+    USER_EMAIL_REQUIRED,
+    USER_PHONE_REQUIRED,
+
+    // Menu
+    MENU_NOT_FOUND,
+    MENU_ID_CANNOT_BE_NULL,
+    MENU_NOT_FOUND_AFTER_UPDATE,
+    MENU_HAS_CHILDREN,
+    MENU_CYCLE_DETECTED,
+    MENU_NAME_DUPLICATED,
+    MENU_PARENT_NOT_FOUND,
+
+    // General Errors
+    INTERNAL_SERVER_ERROR,
+    BAD_REQUEST,
+    UNAUTHORIZED,
+    FORBIDDEN,
+    VALIDATION_FAILED,
+
+    // =================================================================
+    // NOTE: Các mã dưới đây biểu thị trạng thái THÀNH CÔNG,
+    // nên cân nhắc chuyển ra một Enum khác để tránh nhầm lẫn với mã LỖI.
+    // =================================================================
+    SUCCESS,
+    ENTITY_NOT_FOUND,
+    // Permission
+    SYS_PERMISSION_NOT_FOUND,
+    SYS_PERMISSION_ALREADY_EXISTS,
+    SYS_PERMISSION_CANNOT_DELETE_SYSTEM_PERMISSION,
+    SYS_PERMISSION_CANNOT_MODIFY_SYSTEM_PERMISSION,
+    PERMISSION_NAME_REQUIRED,
+    PERMISSION_NAME_MAX_SIZE,
+    PERMISSION_DESCRIPTION_MAX_SIZE,
+
+    // Room & Building
+    ROOM_NOT_FOUND,
+    ROOM_ALREADY_EXISTS,
+    BUILDING_NOT_FOUND,
+    ROOM_CODE_REQUIRED,
+    ROOM_CODE_MAX_SIZE,
+    ROOM_NAME_REQUIRED,
+    ROOM_NAME_MAX_SIZE,
+    ROOM_BUILDING_REQUIRED,
+    ROOM_FLOOR_REQUIRED,
+    ROOM_TYPE_REQUIRED,
+    ROOM_STATUS_REQUIRED,
+    ROOM_CAPACITY_REQUIRED,
+    ROOM_CAPACITY_MIN,
+    ROOM_NOTE_MAX_SIZE,
+
+    // Dictionary
+    DICTIONARY_NOT_FOUND,
+    DICTIONARY_ALREADY_EXISTS,
+    DICTIONARY_CANNOT_DELETE_SYSTEM_ITEM,
+    DICTIONARY_CANNOT_MODIFY_SYSTEM_ITEM,
+    DICTIONARY_ITEM_ALREADY_EXISTS, DICTIONARY_ITEM_NOT_FOUND,
+    DICTIONARY_ITEM_CANNOT_MODIFY_SYSTEM_ITEM,
+    DICTIONARY_ITEM_CANNOT_DELETE_SYSTEM_ITEM,
+    DICTIONARY_NAME_REQUIRED,
+    DICTIONARY_NAME_MAX_SIZE,
+    DICTIONARY_NAME_EN_MAX_SIZE,
+    DICTIONARY_DESCRIPTION_MAX_SIZE,
+    DICTIONARY_TYPE_REQUIRED,
+    DICTIONARY_TYPE_MAX_SIZE,
+    DICTIONARY_ITEM_VALUE_REQUIRED,
+    DICTIONARY_ITEM_LABEL_REQUIRED,
+    DICTIONARY_ITEM_TYPE_REQUIRED,
+
+    // NEW Database & General Errors
+    DATABASE_ERROR,
+    INVALID_JSON_FORMAT,
+    DUPLICATE_ENTRY,
+    DATA_NOT_FOUND,
+    CONSTRAINT_VIOLATION;
+
+
+
+    private final String message;
+
+    /**
+     * Constructor cho các mã lỗi có thông điệp tường minh.
+     *
+     * @param message Thông điệp lỗi dành cho người dùng.
+     */
+    MessageCode(String message) {
+        this.message = message;
+    }
+
+    /**
+     * Constructor cho các mã trạng thái (thường là thành công),
+     * không có thông điệp lỗi cụ thể.
+     */
+    MessageCode() {
+        this.message = null;
+    }
+}
